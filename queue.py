@@ -6,7 +6,13 @@ class Queue():
     '''Queue를 클래스로 구현, 삽입, 삭제, 공백 검사, 첫 번째 데이터 추출, 길이 출력 구현'''
 
     def __init__(self):
-        self._queue = array('d', []) # 정수 외에도 다른 값이 들어가도록
+        self._queue = array('d', [])
+
+    def __bool__(self):
+        return len(self._queue) > 0 # 매직 메서드로 구현할 수 있는 기능들은 매직 메서드 사용
+
+    def __len__(self):
+        return len(self._queue)
 
     def enqueue(self, n):
         return self._queue.append(n)
@@ -17,35 +23,34 @@ class Queue():
             except IndexError:
                 raise IndexError("queue is empty")
 
-    def isempty(self):
-        return not bool(self._queue) # 수정
-
     def peek(self):
         try:
            return self._queue[0]
         except IndexError:
             raise IndexError("queue is empty")
-
-    def queue_length(self):
-        return f'queue\'s length : {len(self._queue)}' # Queue 전체 길이는 len(q)로 나오도록 수정
+            
 
 q = Queue()
-print(q.__doc__) # 프로그램 설명
 
-print(q.isempty()) # 큐가 비어있으면 True 반환
+print(bool(q)) # 큐가 비어있으면 False 반환
 
-q.enqueue(-15)
-q.enqueue(0)
-q.enqueue(4.7) # 큐에 데이터 삽입(0, 음수, 양수, 유리수의 데이터를 받음)
 q.enqueue(10)
+q.enqueue(0)
+q.enqueue(-10) # 큐 데이터 삽입 0, 음수, 양수, 소수 포함 가능
+q.enqueue(4.6)
 
-print(q.isempty()) # 큐에 데이터가 들어있으면 False 반환
-print(q.peek()) # 맨 첫번째 데이터를 추출(큐가 비어있을 시 예외 발생)
-print(q.queue_length()) # 큐의 길이를 출력
+print(len(q)) # 큐의 길이반환
+print(bool(q)) # 큐가 비어있지 않으면 True 반환
+print(q.peek()) # 큐의 맨 앞에 있는 데이터 반환
 
 q.dequeue()
-q.dequeue() # 큐에 데이터 추출(비어있는 큐에서 추출을 시도할 시 예외 발생)
+q.dequeue() # 큐 데이터 추출 비어있는데 추출 시도 시, 예외 발생
 q.dequeue()
 
-print(q.peek()) # 맨 첫번째 데이터를 추출(큐가 비어있을 시 예외 발생)
-print(q.queue_length()) # 큐의 길이를 출력
+print(len(q))
+print(bool(q))
+
+q.dequeue()
+
+print(len(q))
+print(bool(q))
